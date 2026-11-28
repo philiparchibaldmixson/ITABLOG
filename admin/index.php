@@ -86,6 +86,12 @@ admin_header('Visão geral', 'index', [
   <?= post_button('delete_installer', 0, 'Apagar agora', 'trash', ['text' => true, 'class' => 'btn btn--sm btn--danger']) ?>
 </div>
 <?php endif; ?>
+<?php if ($isAdmin && is_https() && !setting_on('force_https') && config('force_https') === null): ?>
+<div class="alert alert--warning"><?= icon('lock', 18) ?>
+  <div><strong>O site ainda aceita acesso sem criptografia.</strong> Quem abrir o endereço com <code>http://</code> navega e faz login sem HTTPS.</div>
+  <a class="btn btn--sm" href="<?= e(admin_url('settings.php')) ?>#avancado">Exigir HTTPS</a>
+</div>
+<?php endif; ?>
 
 <section class="stats" aria-label="Indicadores">
   <?php foreach ($stats as $s): ?>

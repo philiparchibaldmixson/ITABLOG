@@ -281,6 +281,11 @@ function default_settings(string $siteName, string $adminEmail): array
         'logo'              => '',
         'contact_email'     => $adminEmail,
         'mail_from'         => '',
+        'smtp_host'         => '',
+        'smtp_port'         => '465',
+        'smtp_secure'       => 'ssl',
+        'smtp_user'         => '',
+        'smtp_pass'         => '',
         'upload_max_mb'     => '5',
         'social_instagram'  => '',
         'social_x'          => '',
@@ -290,6 +295,7 @@ function default_settings(string $siteName, string $adminEmail): array
         'analytics_code'    => '',
         'footer_text'       => '',
         'fulltext'          => '0',
+        'force_https'       => '0',
     ];
 }
 

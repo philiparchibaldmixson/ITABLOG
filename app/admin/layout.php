@@ -326,6 +326,7 @@ function audit_label(string $action): string
         'subscribers_export' => 'exportou os assinantes', 'user_create' => 'criou um usuário', 'user_update' => 'editou um usuário',
         'user_delete' => 'excluiu um usuário', 'user_block' => 'bloqueou um usuário', 'user_unblock' => 'desbloqueou um usuário',
         'menus_update' => 'atualizou os menus', 'settings_update' => 'alterou as configurações', 'backup_export' => 'exportou um backup',
+        'mail_test' => 'enviou um e-mail de teste',
     ];
     return $map[$action] ?? $action;
 }

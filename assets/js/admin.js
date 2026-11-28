@@ -36,6 +36,11 @@
       window.prompt('Copie o endereço:', text);
     }
   }));
+  // Trocar o tipo de segurança do SMTP ajusta a porta padrão correspondente.
+  $$('[data-smtp-secure]').forEach((select) => select.addEventListener('change', () => {
+    const port = $('#smtp_port');
+    if (port && (port.value === '' || port.value === '465' || port.value === '587')) port.value = select.value === 'tls' ? '587' : '465';
+  }));
   $$('[data-set-color]').forEach((btn) => btn.addEventListener('click', () => {
     const input = $('#brand_color');
     if (input) input.value = btn.dataset.setColor;

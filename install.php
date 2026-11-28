@@ -164,6 +164,10 @@ if (is_post() && $ready) {
                 } catch (PDOException $ftEx) {
                     app_log('install', 'FULLTEXT indisponível: ' . $ftEx->getMessage());
                 }
+                // Instalado por HTTPS: já nasce exigindo conexão segura (a detecção acabou de ser comprovada).
+                if (is_https()) {
+                    set_setting('force_https', '1');
+                }
                 $GLOBALS['itb_user'] = ['id' => $adminId];
                 audit('install', 'system', 0, 'ITABLOG ' . ITB_VERSION . ' instalado');
 

@@ -223,6 +223,36 @@ function asset_bundles(): array
     ];
 }
 
+/**
+ * Com "Exigir HTTPS" ligado, nada é servido nem processado por HTTP: páginas são redirecionadas
+ * e formulários enviados sem criptografia são descartados. Roda antes de abrir a sessão.
+ * Saída de emergência: 'force_https' => false em app/config.php tem prioridade sobre o painel.
+ */
+function enforce_https(): void
+{
+    if (PHP_SAPI === 'cli' || is_https()) {
+        return;
+    }
+    $forced = config('force_https');
+    if ($forced === null) {
+        $forced = setting_on('force_https');
+    }
+    if (!$forced) {
+        return;
+    }
+    $host = (string) parse_url(site_origin(), PHP_URL_HOST);
+    $uri = (string) ($_SERVER['REQUEST_URI'] ?? '/');
+    if ($uri === '' || $uri[0] !== '/' || preg_match('/[\r\n]/', $uri)) {
+        $uri = base_path() . '/';
+    }
+    if ($host === '') {
+        return;
+    }
+    $reading = in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true);
+    header('Location: https://' . $host . $uri, true, $reading ? 301 : 303);
+    exit;
+}
+
 /** Aceita apenas destinos internos, para evitar redirecionamento aberto. */
 function safe_next(string $next, string $fallback): string
 {
@@ -573,37 +603,6 @@ function send_security_headers(): void
     header("Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; "
         . $script . '; ' . $connect . "; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
     header_remove('X-Powered-By');
-}
-
-/* ---------- E-mail ---------- */
-
-function send_mail(string $to, string $subject, string $html): bool
-{
-    if (!is_email($to)) {
-        return false;
-    }
-    $host = preg_replace('/:\d+$/', '', (string) parse_url(site_origin(), PHP_URL_HOST));
-    $from = setting('mail_from');
-    if (!is_email($from)) {
-        $from = 'no-reply@' . ($host ?: 'localhost');
-    }
-    $name = trim((string) preg_replace('/[\r\n"<>]+/', ' ', setting('site_name', 'ITABLOG')));
-    $headers = [
-        'MIME-Version: 1.0',
-        'Content-Type: text/html; charset=UTF-8',
-        'From: =?UTF-8?B?' . base64_encode($name) . '?= <' . $from . '>',
-        'X-Mailer: ITABLOG',
-    ];
-    $body = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#1C1A17;max-width:560px">' . $html
-        . '<hr style="border:0;border-top:1px solid #E5E3DC;margin:24px 0"><p style="color:#6B665E;font-size:13px">' . e($name) . '</p></div>';
-    if (is_debug()) {
-        app_log('mail', 'Para ' . $to . ' | ' . $subject . ' | ' . plain_text($html));
-    }
-    $ok = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers));
-    if (!$ok) {
-        app_log('mail', 'Falha ao enviar para ' . $to . ' (' . $subject . ')');
-    }
-    return $ok;
 }
 
 /* ---------- Cores ---------- */

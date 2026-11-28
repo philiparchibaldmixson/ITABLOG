@@ -23,6 +23,7 @@ if (is_file(ITB_APP . '/config.php')) {
 }
 
 require ITB_APP . '/core/helpers.php';
+require ITB_APP . '/core/mailer.php';
 require ITB_APP . '/core/db.php';
 require ITB_APP . '/core/auth.php';
 require ITB_APP . '/core/users.php';
@@ -47,6 +48,8 @@ if (!is_installed()) {
 if (defined('ITABLOG_INSTALLER')) {
     return;
 }
+
+enforce_https();
 
 // Compressão feita pelo PHP: sem .htaccess não há como ligar o mod_deflate.
 if (!ini_get('zlib.output_compression') && function_exists('ob_gzhandler')) {
