@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 56" width="500" height="112">
+  <title>ITABLOG — logo horizontal (fundo claro)</title>
+  <g transform="translate(0 4)">
+  <rect width="48" height="48" rx="12" fill="#0F766E"/>
+  <path d="M44.485 3.515A12 12 0 0 1 48 12v24a12 12 0 0 1-12 12H12a12 12 0 0 1-8.485-3.515z" fill="#0B5E58"/>
+  <rect x="20" y="22" width="8" height="17" rx="2" fill="#fff"/>
+  <path d="m24 6.5 6 6-6 6-6-6z" fill="#FBBF24"/>
+  <path d="m24 6.5 6 6H18z" fill="#FDE68A"/></g>
+  <text x="62" y="41.5" font-family="Fraunces, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif" font-size="36" letter-spacing=".4" fill="#1C1A17"><tspan font-weight="800" fill="#0F766E">ITA</tspan><tspan font-weight="500">BLOG</tspan></text>
+</svg>
