@@ -128,6 +128,10 @@ sob a licença SIL Open Font License (textos incluídos na mesma pasta).
   Titan, do Google ou da Microsoft), os destinatários descartam a mensagem em silêncio.
   Titan/HostGator: servidor `smtp.titan.email`, SSL na porta 465 (ou STARTTLS na 587), usuário = o
   endereço completo da caixa. Deixe "Remetente" em branco.
+- **O teste de SMTP falha com "535 authentication failed" e a senha está certa:** na Titan, a caixa
+  só aceita login de fora do webmail depois de liberado o acesso externo. Entre no webmail da Titan,
+  abra *Configurações* (engrenagem) e clique em **Ative o Titan nos outros aplicativos**. Verificação
+  em duas etapas na caixa também pode barrar o login por SMTP.
 - **Site inacessível depois de ligar "Exigir HTTPS"** (por exemplo, se o certificado SSL venceu): acrescente
   `'force_https' => false,` em `app/config.php`. Esse valor tem prioridade sobre o painel.
 - **Perdeu a senha e o e-mail ainda não funciona:** mude `'debug' => false` para `true` em
